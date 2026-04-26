@@ -1,0 +1,279 @@
+1. MÁQUINA DESPALETIZADORA L2 VIDRIO.
+Alcance.
+Se describe el alcance para el Servicio de Implementación de Guardas y Sistema de Dispositivos de Seguridad de Máquina Despaletizadora L2 vidrio 
+Este alcance se ha elaborado tomando como base las recomendaciones descritas en el Documento NE-EL0300-01-LAR-002-01 “Diseño de Ingeniería Arequipa Depa Vidrio”, e incluye la integración e incluye la integración de los elementos de detección, control y señalización de seguridad requeridos para garantizar la protección del personal y la operación segura del equipo.
+   1. Controlador, Relevador y/o equipos de Seguridad.
+Se considera los siguientes equipos para la Arquitectura de Red:
+* 1 UND.   SIMATIC S7-1200F, CPU 1214 FC, CPU COMPACTA DC/DC/DC, E/S INTEGRADAS: 14 DI 24 V DC; 10 DO 24 V DC; 2 AI 0-10V DC, ALIMENTACIÓN: DC 20,4-28,8V DC, MEMORIA DE PROGRAMAS/DATOS 125 KB Marca: SIEMENS
+* 1 UND.   Memory Card para S7-1x00 CPU/SINAMICS, 3,3V Flash, 4 Mbytes Marca: SIEMENS
+* 2 UND.   SIMATIC S7-1200, módulo de entradas digitales SM 1226, F-DI 16x DC 24V, PROFIsafe, ancho 70 mm, hasta PL e (ISO 13849-1)/ SIL3 (IEC 61508) Marca: SIEMENS
+* 1 UND.   SIMATIC S7-1200, módulo de salidas digitales SM 1226, F-DQ 4x DC 24V 2A, PROFIsafe, ancho 70 mm, hasta PL e (ISO 13849-1)/ SIL3 (IEC 61508) Marca: SIEMENS
+* 1 UND.   SIMATIC S7-1200, Módulo Profibus esclavo Marca: SIEMENS
+* 2 UND.   SIMATIC S7-1200, Digital I/O SM 1223, 16 DI/16 DO, 16 DI 24 V DC, Sink/Source, 16 DO, transistor 0.5 A. SIEMENS  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   2. Suministro de instalación de barrera fotoeléctrica para protección de cuerpo.
+Se considera 01 Juego de Cortinas de seguridad modelo 450L marca Allen Bradley.
+  
+
+
+
+
+
+
+
+
+
+
+
+Se considera 02 Sensores fotoeléctricos para función muting, con su respectivo reflector y accesorio de montaje.
+ alt text 
+
+   3. Suministro de instalación de Módulo de cerradura con enclavamiento y bloqueo mecánico en puertas.
+Se considera 5 interruptores de seguridad con enclavamiento y bloqueo Allen-Bradley modelo 442G-MABL-UT-C03, diseñado para asegurar puertas de acceso a zonas con riesgo mecánico y sus respectiva soportería.
+Este dispositivo incorpora un mecanismo de enclavamiento con solenoide, que impide la apertura del resguardo mientras la máquina se encuentra en operación o existan movimientos residuales.
+  
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+   4. Suministro de instalación de sensores de seguridad inductivos.
+Se considera la instalación de Sensores de seguridad inductivos, encargados de monitorear la posición y estado de los componentes críticos del sistema de retención y actuadores, garantizando una verificación continua antes de permitir el movimiento del cabezal o la operación de la máquina.
+   * 4 unidades de Sensores Inductivos SICK IME2S12-04B4DQ9 con su respectivo cable, conector y soporte para la instalación.
+  
+
+
+
+
+
+
+
+
+
+
+
+   5. Suministro de instalación de Sistema de Radares.
+Se propone la instalación de un sistema de radar de seguridad compuesto por 1 Unidad de control SRA3-AAC100ZANI y 4 Sensores Radares SRA3-AAR190BKZI con sus respectivos cables de conexión, accesorios y soportes, destinados a la detección de presencia en el interior del área de la máquina.
+El sistema permitirá detener automáticamente la operación ante el ingreso de personas a zonas de riesgo, asegurando el cumplimiento de los niveles de seguridad requeridos según ISO 13849-1 e ISO 12100.
+  
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   6. Suministro de instalación de Sistema de Paradas de Emergencia.
+Se consideran 2 Paradas de Emergencia marca Allen Bradley botón de parada de emergencia iluminado Allen-Bradley serie 800F, tipo hongo metálico de 40 mm con bloques 1 NA + 1 NC y placa amarilla “PARO DE EMERGENCIA”, opera a 24 V AC/DC, con grado de protección IP66 y cumple normas ISO 13850 e ISO 13849-1 para parada segura de la máquina Categoría 4, PL E.
+ alt text 
+ 800F-15YSS112 | Allen-Bradley | US 
+
+   7. Suministro de instalación de 2 Contactores de Seguridad.
+   * 2 unidades de Contactor de Seguridad 100S-C, 43A, lado de línea, 24VCD, 2 NA, 2NC, contacto bifurcado.
+  
+
+
+
+
+
+
+
+
+
+
+
+
+                                                             
+                                                                                          43A                                                 
+      8. Suministro de instalación de unidad de control SINAMICS
+      * Se considera 5 Unidades de Unidad de control CU240E-2 PN, tipo E Safety Integrated, Profinet, marca SIEMENS para la implementación de la función safety-off parada segura de los variadores no considerados.
+
+
+  
+
+      9. Suministro de instalación de Baliza de Señalización.
+      * 1 unidad de Baliza luminosa colores verde, rojo y azul 24VDC con tubo de soporte marca Schneider.
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      10.   Suministro de instalación de Fuente de Alimentación.
+      * Fuente de Alimentación modelo PRO TOP3 480W 24V 20A marca Weidmuller.
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      11. Suministro de instalación armario 
+Tablero Eléctrico de 1000x800x300mm; se instala cerca al Tablero Eléctrico de la Maquina. IP 65. Rittal, sistema de ventilación y extracción, controlador de ventilación.
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      12.  Suministro de instalación de Materiales Eléctricos.
+Se consideran los siguientes materiales:
+      * Pulsador reset azul 24VDC marca Schneider.
+      * Interruptores de protección termomagnéticos marca Schneider.
+      * Cables de control vulcanizados clase 5 y cables de comunicación Profibus.
+      * Tablero de seguridad metálico tipo mural RAL 7035 IP 66 marca Rittal.
+      * Borneras, cables para interior de tablero y consumibles como cintillos, terminales, codificadores, marcadores y accesorios.
+      13.   Suministro de instalación de Materiales Mecánicos.
+   Se consideran los siguientes elementos:
+      * Bandeja cerrada perimetral más accesorios de montaje y fijación, sobre los nuevos paneles perimétricos.
+      * Tubería Conduit rígido EMT para acometida a los dispositivos instalados.
+      * Cajas de paso Conduit, soportería, accesorios de montaje y fijación.
+      * Consumibles como pernería, tuercas, pernos de anclaje y consumibles mecánicos varios.
+      1.   Suministro de instalación de sistema de seguridad neumático.
+      * Se considera 2 Electroválvulas de Seguridad Ross modelo M35S40NAEXAAGA para la liberación de energía neumática general.
+  
+
+
+
+
+
+
+
+
+
+
+
+      2.   Suministro de instalación de sistema de seguridad neumático LOTO.
+      * Se considera 1 Válvula neumática de corte y liberación marca Ross.
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+      3.   Suministro de instalación sistema de retención neumático tipo paracaídas LOCK BOX.
+El sistema LOCK BOX 3TN integra una válvula Ross RSe con función de retorno seguro, que activa automáticamente un pistón de bloqueo en caso de pérdida de presión neumática, deteniendo de inmediato cualquier caída vertical.
+Cuenta con sensores de seguridad de doble canal, que proporcionan una supervisión continua y redundante del eje de salida, lo que garantiza un funcionamiento fiable en aplicaciones industriales exigentes.  
+
+
+      4.   Suministro, instalación y aumento de altura de cerramiento perimetral.
+Cerramiento de tipo perimetral fabricación local normalizado, diseñado y fabricado conforme a los requisitos de la norma ISO 14120, la cual establece los criterios estructurales, de resistencia mecánica y durabilidad que deben cumplir los resguardos de seguridad. Esto garantiza el uso de materiales adecuados, sistemas de fijación robustos y una protección eficaz frente al acceso a las partes peligrosas, asegurando que el conjunto cumpla con los estándares internacionales de seguridad para resguardos físicos de maquinaria. El cerramiento normalizado tendrá una altura de 2200mm.  Diseñados para absorber impactos dinámicos de hasta 2200J probado conforme a ISO 14120. Utiliza postes extruidos de 60 mm × 60 mm, Marcos de panel robusto de 30 mm × 30 mm con malla de alambre de 3 mm y aberturas de malla de 17 × 97 mm, lo que permite una instalación a solo 120 mm del área peligrosa, cumpliendo con las distancias mínimas de seguridad de ISO 13857. Se considera realizar el tratamiento de arenado y pintura al cerramiento de tal forma que sea resistente al producto químico (corrosivo ECOLAB – TOPAX 66 Hidróxido de sodio 5%, Hipoclorito de sodio 4.35% diluido con agua). 
+
+
+      * ZONA Y MEDIDAS PROPUESTO DE ACUERDO AL DOCUMENTO DE DISEÑO E INGENIERÍA.
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+     

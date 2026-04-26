@@ -1,0 +1,770 @@
+\documentclass[12pt,a4paper]{article}
+
+% Paquetes
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{ulem}
+\usepackage{setspace}
+\usepackage{parskip}
+\usepackage[hypcap=false]{caption}
+\usepackage{float}
+
+% Variables del documento
+\newcommand{\DocTitulo}{SAFETY CONCEPT}
+\newcommand{\DocSubtitulo}{Safety Concept de Seguridad Funcional para Despaletizadora L2 Vidrio}
+\newcommand{\DocCodigoServicio}{SIG.PROY.DOC.004}
+\newcommand{\DocOC}{SERV.PROY.25.0845-01}
+\newcommand{\DocVersion}{Rev.00}
+\newcommand{\DocFecha}{26/04/2026}
+\newcommand{\DocEmpresa}{Arca Continental Lindley}
+\newcommand{\DocRUC}{20101024645}
+\newcommand{\DocDireccion}{Av. Arequipa 111, Tiabaya - Arequipa.}
+\newcommand{\DocArea}{Proyectos}
+\newcommand{\DocProceso}{Despaletizadora L2 Vidrio}
+\newcommand{\DocContacto}{Leyla Tavara}
+\newcommand{\DocElaboradoPor}{Jordan Velasquez}
+\newcommand{\DocRevisadoPor}{Erick Martinez}
+\newcommand{\DocAprobadoPor}{Cliente}
+\newcommand{\DocEmpresaEmisora}{DEMMPRO}
+\newcommand{\DocCabeceraIzquierda}{DESPALETIZADORA L2 VIDRIO}
+\newcommand{\DocNormasClave}{\begin{itemize}
+  \item ISO 12100
+  \item ISO 13849-1:2023
+  \item ISO 13849-2:2012
+  \item IEC 62061:2021
+  \item IEC 60204-1:2019
+  \item ISO 14119
+  \item ISO 14120
+\end{itemize}}
+\newcommand{\DocNivelIntegridad}{Categoria 3 / PL d (objetivo preliminar sujeto a validacion)}
+\newcommand{\DocResumenSistema}{Este documento define el concepto de seguridad funcional para la Despaletizadora L2 Vidrio, encargada de retirar carga paletizada y transferirla hacia el sistema de transporte de linea. La estrategia considera resguardos perimetrales, control de accesos, paradas de emergencia, supervision de enclavamientos, paro seguro de movimientos peligrosos, prevencion de rearranque y rearme manual supervisado.}
+\newcommand{\DocArquitecturaBase}{La arquitectura de seguridad de la Despaletizadora L2 Vidrio se plantea con un PLC Safety Siemens S7-1200F dedicado exclusivamente a funciones safety. El PLC Safety se comunicara con el PLC operacional mediante Profibus en modo esclavo para intercambio de interlocks, estados, permisos y diagnosticos. La periferia safety se integrara mediante Profinet/PROFIsafe. El PLC operacional mantendra el control de proceso y no ejecutara funciones safety criticas.}
+
+% Datos del sistema
+\newcommand{\SafePLC}{Siemens SIMATIC S7-1200F CPU 1214FC}
+\newcommand{\SafeEStops}{2}
+\newcommand{\SafeInterlocks}{5}
+\newcommand{\SafeLightCurtains}{1}
+\newcommand{\SafeMutingSensors}{2}
+\newcommand{\SafeRadars}{1 sistema de radar safety en Z1}
+\newcommand{\SafeInductive}{4}
+\newcommand{\SafeDrives}{5}
+\newcommand{\SafePneumaticValves}{2}
+\newcommand{\SafeZones}{Z1 - Despaletizadora}
+
+\newcommand{\LogoPortada}{images/demmpro_logo_caratula.png}
+\newcommand{\LogoCliente}{images/cliente_logo.png}
+\newcommand{\LogoCabecera}{images/dempro_logo_cabecera.png}
+
+% Geometria
+\geometry{
+  top=2.5cm, bottom=2.5cm,
+  left=2.5cm, right=2.5cm
+}
+
+% Colores
+\definecolor{headerblue}{RGB}{31,73,125}
+\definecolor{HEADERBLUE}{RGB}{31,73,125}
+\definecolor{rowgray}{RGB}{242,242,242}
+\definecolor{tableheader}{RGB}{31,73,125}
+\definecolor{safetyamber}{RGB}{255,191,0}
+\definecolor{safetygreen}{RGB}{198,239,206}
+\definecolor{safetyred}{RGB}{255,199,206}
+
+% Hipervinculos
+\hypersetup{
+  colorlinks=true,
+  linkcolor=headerblue,
+  urlcolor=headerblue,
+  pdfborder={0 0 0}
+}
+
+% Encabezado y pie de pagina
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\scriptsize\textcolor{headerblue}{\DocCabeceraIzquierda}}
+\fancyhead[C]{%
+  \IfFileExists{\LogoCabecera}
+    {\includegraphics[height=25pt,keepaspectratio]{\LogoCabecera}}
+    {\scriptsize\textcolor{headerblue}{Logo}}%
+}
+\fancyhead[R]{\scriptsize\textcolor{headerblue}{\DocEmpresaEmisora}}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{40pt}
+\renewcommand{\headrulewidth}{1pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{headerblue}\leaders\hrule height \headrulewidth\hfill}}
+
+% Titulos
+\titleformat{\section}
+  {\large\bfseries\color{headerblue}}{\thesection.}{0.5em}{\MakeUppercase}
+  [\vspace{-4pt}\rule{\linewidth}{1pt}]
+
+\titleformat{\subsection}
+  {\normalsize\bfseries\color{headerblue}}{\thesubsection}{0.5em}{}
+
+\titleformat{\subsubsection}
+  {\normalsize\bfseries}{\thesubsubsection}{0.5em}{}
+
+% Tipos de columna
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+% Macros auxiliares
+\newcommand{\thdr}[1]{\cellcolor{tableheader}\textcolor{white}{\textbf{\small #1}}}
+\newcommand{\safeimage}[2]{%
+  \IfFileExists{#2}{\includegraphics[#1]{#2}}{%
+    \fbox{\parbox[c][3cm][c]{0.8\linewidth}{\centering Imagen no disponible\\\texttt{\detokenize{#2}}}}%
+  }%
+}
+\newcommand{\RevisionRow}[4]{#1 & #2 & #3 & #4 \\ \hline}
+\newcommand{\HazardRow}[5]{#1 & #2 & #3 & #4 & #5 \\ \hline}
+
+\begin{document}
+
+% Portada
+\thispagestyle{empty}
+\begin{center}
+  \vspace*{1.5cm}
+
+  \safeimage{width=4cm,keepaspectratio}{\LogoPortada}\\[0.4cm]
+
+  \textcolor{headerblue}{\rule{\linewidth}{2pt}}\\[0.4cm]
+  {\LARGE\bfseries\color{headerblue} \DocTitulo}\\[0.3cm]
+  {\large \DocCodigoServicio \quad OC: \DocOC \quad Rev: \DocVersion}\\[0.4cm]
+  \textcolor{headerblue}{\rule{\linewidth}{2pt}}\\[0.8cm]
+
+  {\Large\bfseries ``\DocSubtitulo''}\\[0.6cm]
+
+  {\large Emitido para nuestro cliente:}\\[0.4cm]
+
+  \safeimage{width=7cm,keepaspectratio}{\LogoCliente}\\[1cm]
+
+  {\large Fecha de emision:}\\[0.6cm]
+
+  \begin{tabular}{|C{2.3cm}|C{3.2cm}|C{3.2cm}|C{3.2cm}|}
+    \hline
+    \rowcolor{tableheader}
+    \textcolor{white}{\textbf{Fecha}} &
+    \textcolor{white}{\textbf{Elaborado Por}} &
+    \textcolor{white}{\textbf{Revisado Por}} &
+    \textcolor{white}{\textbf{Aprobado Por}} \\
+    \hline
+    \DocFecha &
+    \textit{\DocElaboradoPor} &
+    \textit{\DocRevisadoPor} &
+    \textit{\DocAprobadoPor} \\
+    \hline
+  \end{tabular}
+
+  \vfill
+  {\small\textcolor{gray}{\DocEmpresaEmisora}}
+\end{center}
+
+\newpage
+
+% Tabla de contenidos
+\renewcommand{\contentsname}{\textcolor{headerblue}{Contenido}}
+\tableofcontents
+\newpage
+
+\section{DATOS GENERALES}
+
+\begin{tabularx}{\linewidth}{@{}L{4.2cm}Y@{}}
+  \textbf{Cliente:}                & \DocEmpresa \\
+  \textbf{RUC:}                    & \DocRUC \\
+  \textbf{Direccion:}              & \DocDireccion \\
+  \textbf{Contacto:}               & \DocContacto \\
+  \textbf{O.C.:}                   & \DocOC \\
+  \textbf{Area:}                   & \DocArea \\
+  \textbf{Proceso:}                & \DocProceso \\
+  \textbf{Normas aplicables:}      & \DocNormasClave \\
+  \textbf{Objetivo de integridad:} & \DocNivelIntegridad \\
+\end{tabularx}
+
+\section{CONTROL DE CAMBIOS}
+
+La tabla siguiente registra la trazabilidad de versiones del presente Safety Concept.
+
+\vspace{0.4cm}
+\begin{tabularx}{\linewidth}{|C{1.5cm}|C{2.5cm}|X|C{3.5cm}|}
+  \hline
+  \rowcolor{tableheader}
+  \thdr{Version} & \thdr{Fecha} & \thdr{Descripcion del cambio} & \thdr{Responsable} \\
+  \hline
+  \RevisionRow{\DocVersion}{\DocFecha}{Adecuacion inicial del formato para Safety Concept de Despaletizadora L2 Vidrio.}{\DocElaboradoPor}
+\end{tabularx}
+
+\vspace{0.2cm}
+\begin{minipage}{\linewidth}
+  \captionof{table}{Control de cambios}
+\end{minipage}
+
+\section{PROPOSITO Y ALCANCE}
+
+El presente documento define el Safety Concept de seguridad funcional para \DocProceso\ del cliente \DocEmpresa.
+
+El documento establece:
+\begin{itemize}[leftmargin=1.2cm]
+  \item El alcance preliminar del sistema safety y los limites de la intervencion operativa.
+  \item Los principios de diseno aplicados segun ISO 13849-1: redundancia, diagnostico, tolerancia a falla simple y prevencion de rearranque.
+  \item La separacion funcional entre logica de proceso y logica safety.
+  \item Los criterios de acceso seguro a zonas con movimientos peligrosos, carga suspendida o elementos de transferencia.
+  \item Los requisitos base de operacion, mantenimiento, validacion y trazabilidad documental del SRP/CS.
+\end{itemize}
+
+\noindent\textbf{Resumen del sistema:} \DocResumenSistema
+
+\vspace{0.4cm}
+\noindent\textbf{Criterio base de arquitectura:} \DocArquitecturaBase
+
+\vspace{0.4cm}
+\noindent\textbf{Limite documental:} este documento establece el concepto, alcance funcional, condiciones seguras, funciones de seguridad y criterios base de arquitectura. La filosofia de control safety de detalle se desarrollara en un documento posterior de ingenieria, donde se definiran la asignacion de IO, matriz causa-efecto, logica detallada de secuencias, modos de operacion y criterios completos de prueba.
+
+\section{OBJETIVO}
+
+El objetivo del presente Safety Concept es establecer los criterios tecnicos y funcionales para la implementacion y validacion del sistema de seguridad funcional de la maquina despaletizadora, de modo que:
+\begin{itemize}[leftmargin=1.2cm]
+  \item Se logre una reduccion de riesgo hasta nivel tolerable, con objetivo preliminar \textbf{Categoria 3 / PL d}, sujeto a validacion mediante analisis de riesgo y calculo documentado.
+  \item Se reduzca el riesgo por atrapamiento, aplastamiento, cizallamiento, golpe por carga, ingreso no autorizado y arranque inesperado.
+  \item Se garantice que el acceso a zonas peligrosas solo se habilite bajo condiciones seguras verificadas.
+  \item Se ejecute parada segura de bandas transportadoras mediante \textbf{STO / safety-off} en variadores SINAMICS.
+  \item Se descargue la energia neumatica general de Z1 mediante electrovalvulas safety Ross ante demanda safety.
+  \item Se impida el rearranque automatico despues de una demanda safety mediante \textbf{rearme manual supervisado}.
+  \item Se mantenga trazabilidad tecnica entre analisis de riesgo, requisitos funcionales, arquitectura, pruebas y validacion final.
+\end{itemize}
+
+\section{REFERENCIAS NORMATIVAS Y DOCUMENTALES}
+
+\begin{itemize}[leftmargin=1.2cm]
+  \item ISO 12100:2010 -- Safety of machinery -- General principles for design -- Risk assessment and risk reduction.
+  \item ISO 13849-1:2023 -- Safety of machinery -- Safety-related parts of control systems -- General principles for design.
+  \item ISO 13849-2:2012 -- Safety of machinery -- Safety-related parts of control systems -- Validation.
+  \item IEC 62061:2021 -- Safety of machinery -- Functional safety of safety-related control systems.
+  \item IEC 60204-1:2019 -- Safety of machinery -- Electrical equipment of machines.
+  \item EN ISO 14119:2013/2014 -- Interlocking devices associated with guards -- Principles for design and selection.
+  \item EN ISO 14120:2015 -- Guards -- General requirements for the design and construction of fixed and movable guards.
+  \item EN ISO 13850:2016 -- Emergency stop function -- Principles for design.
+  \item EN ISO 13855:2010 -- Positioning of safeguards with respect to approach speeds.
+  \item EN ISO 13857:2020 -- Safety distances to prevent hazard zones being reached.
+  \item DIN EN 349:2008-09 -- Minimum gaps to avoid crushing of parts of the human body.
+  \item IEC 61800-5-2:2016 -- Adjustable speed electrical power drive systems -- Functional safety.
+  \item ASME B20.1:2024 -- Safety standard for conveyors and related equipment.
+  \item OSHA 1910.147 y ANSI Z244.1:2023 -- Control of hazardous energy (LOTO).
+  \item Planos electricos, layout mecanico, lista de IO, fichas tecnicas de dispositivos y analisis de riesgo del proyecto.
+\end{itemize}
+
+\section{CONTEXTO DE LA MAQUINA Y LIMITES DE SEGURIDAD}
+
+La Despaletizadora L2 Vidrio retira carga paletizada desde pallets de ingreso y la transfiere hacia transportadores de salida para continuidad del proceso. El sistema incluye bandas transportadoras, cabezal o conjunto vertical de despaletizado, actuadores neumaticos, resguardos perimetrales y puntos de acceso para operacion, limpieza y mantenimiento.
+
+Para fines del presente Safety Concept, el alcance funcional corresponde a \textbf{Z1 - Despaletizadora}. En la planta existen tambien las zonas Z2 - Magazine y Z3 - Paletizadora; estas se mencionan solo como contexto externo. Los radares instalados en las entradas de pallets de Z2 y Z3 no se desarrollan funcionalmente en este documento.
+
+\begin{figure}[H]
+  \centering
+  {\setlength{\fboxrule}{2pt}\setlength{\fboxsep}{1pt}\fcolorbox{black}{white}{\safeimage{width=12cm,keepaspectratio}{images/zonas_z1_z2_z3.png}}}
+  \caption{Referencia conceptual de zonas de planta: Z1 - Despaletizadora, Z2 - Magazine y Z3 - Paletizadora}
+\end{figure}
+
+\noindent La figura anterior se considera como referencia de ubicacion general de zonas. El desarrollo funcional del presente Safety Concept se limita a \textbf{Z1 - Despaletizadora L2 Vidrio}; Z2 y Z3 se mantienen como zonas externas al alcance.
+
+Para Z1 se consideran como limites:
+\begin{itemize}[leftmargin=1.2cm]
+  \item Entrada de pallets hacia la banda transportadora de ingreso.
+  \item Tramo de ingreso con radar safety previo a la cortina de seguridad.
+  \item Cortina de seguridad Allen-Bradley 450L con muting para ingreso de pallets.
+  \item Zona interna de despaletizado, elevacion, transferencia o empuje de carga.
+  \item Zona de salida hacia transportadores.
+  \item 5 puertas de acceso con enclavamiento y bloqueo.
+  \item Sistema LOCK BOX 3TN asociado al conjunto vertical para evitar descenso no controlado.
+  \item Interfaces de senales con el PLC operacional, sin control de proceso desde el PLC Safety.
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  {\setlength{\fboxrule}{2pt}\setlength{\fboxsep}{1pt}\fcolorbox{black}{white}{\safeimage{width=10cm,keepaspectratio}{images/layout_general.png}}}
+  \caption{Layout general preliminar de la despaletizadora, zonas de acceso y resguardos}
+\end{figure}
+
+\section{ANALISIS FUNCIONAL DE SEGURIDAD}
+
+\subsection{Analisis de riesgo y criterio de diseno}
+
+Para la implementacion del sistema de seguridad se adopta el enfoque de apreciacion y reduccion de riesgos de ISO 12100 como etapa previa a la definicion de funciones de seguridad. Como criterio preliminar se adopta \textbf{Categoria 3 / PL d} para las funciones safety criticas de Z1, sujeto a confirmacion mediante analisis de riesgo, calculo PL y validacion conforme a ISO 13849-1 e ISO 13849-2.
+
+El sistema debera mantener capacidad de control seguro ante falla simple mediante:
+\begin{itemize}[leftmargin=1.2cm]
+  \item Arquitectura con redundancia funcional en entradas y salidas safety.
+  \item Diagnostico de discrepancias, fallas de canal y fallas de dispositivos.
+  \item Prevencion de rearranque automatico despues de demanda safety.
+  \item Separacion entre funciones safety y funciones de proceso.
+  \item Validacion documentada de cada funcion de seguridad.
+\end{itemize}
+
+\subsection{Peligros y objetivos de reduccion de riesgo}
+
+La zona funcional desarrollada en este Safety Concept es \textbf{Z1 - Despaletizadora}. De manera preliminar se consideran los siguientes peligros:
+
+\begin{longtable}{|L{1.7cm}|L{3.0cm}|L{2.8cm}|L{2.8cm}|L{2.5cm}|}
+  \hline
+  \rowcolor{tableheader}
+  \thdr{Zona} & \thdr{Peligro} & \thdr{Consecuencia} & \thdr{Salvaguarda} & \thdr{PLr / SIL} \\
+  \hline
+  \endfirsthead
+  \hline
+  \rowcolor{tableheader}
+  \thdr{Zona} & \thdr{Peligro} & \thdr{Consecuencia} & \thdr{Salvaguarda} & \thdr{PLr / SIL} \\
+  \hline
+  \endhead
+  \HazardRow{Z1}{Ingreso de persona por entrada de pallets}{Atrapamiento, golpe o arrastre}{Demanda equivalente a parada de emergencia}{PL d / Cat. 3}
+  \HazardRow{Z1}{Cruce de cortina durante operacion sin condicion de muting valida}{Atrapamiento o golpe}{Demanda equivalente a parada de emergencia}{PL d / Cat. 3}
+  \HazardRow{Z1}{Apertura de puerta con movimiento peligroso}{Atrapamiento, golpe o aplastamiento}{Solicitud HMI + paro seguro controlado + puertas 442G}{PL d / Cat. 3}
+  \HazardRow{Z1}{Caida o descenso no controlado del conjunto vertical}{Aplastamiento}{LOCK BOX 3TN + sensores inductivos safety}{PL d / Cat. 3}
+  \HazardRow{Z1}{Energia neumatica residual en actuadores}{Movimiento inesperado}{2 electrovalvulas safety Ross para descarga general}{PL d / Cat. 3}
+  \HazardRow{Z1}{Arranque inesperado tras evento safety}{Lesion grave}{Reset Azul general + prevencion de rearranque}{PL d / Cat. 3}
+\end{longtable}
+
+\subsection{Requisitos de las funciones de seguridad}
+
+Para cada funcion de seguridad se aplican los siguientes requisitos tecnicos minimos:
+\begin{itemize}[leftmargin=1.2cm]
+  \item Definicion de evento disparador, accion segura requerida y criterio de restablecimiento.
+  \item Especificacion conceptual de interfaces con PLC operacional, HMI y dispositivos de campo.
+  \item Verificacion de condiciones previas obligatorias para liberar acceso o permitir reset.
+  \item Trazabilidad entre peligro identificado, medida de mitigacion y resultado de validacion.
+  \item Evidencia documental de pruebas funcionales y criterio de aceptacion.
+\end{itemize}
+
+\subsection{Funciones de seguridad}
+
+\begin{tabularx}{\linewidth}{|L{1.6cm}|L{3.6cm}|X|L{2.3cm}|}
+  \hline
+  \rowcolor{tableheader}
+  \thdr{ID} & \thdr{Funcion} & \thdr{Descripcion} & \thdr{Objetivo} \\
+  \hline
+  \rowcolor{rowgray}
+  SF1 & Parada de emergencia & Parada safety ante accionamiento de cualquier E-Stop de Z1. Bloqueo de permisos de marcha y transicion a estado seguro. & PL d / Cat. 3 \\
+  \hline
+  SF2 & Puertas con bloqueo & Supervision de 5 puertas 442G y acceso mediante solicitud HMI con paro seguro controlado. & PL d / Cat. 3 \\
+  \hline
+  \rowcolor{rowgray}
+  SF3 & Radar de ingreso Z1 & Deteccion de presencia/personas al inicio de la banda transportadora de ingreso de pallets de Z1. & PL d / Cat. 3 \\
+  \hline
+  SF4 & Cortina 450L con muting & Proteccion de cuerpo en ingreso de pallets con muting supervisado por sensores fotoelectricos. & PL d / Cat. 3 \\
+  \hline
+  \rowcolor{rowgray}
+  SF5 & STO de bandas & Parada segura de 5 bandas transportadoras mediante STO / safety-off en variadores SINAMICS. & PL d / Cat. 3 \\
+  \hline
+  SF6 & Descarga neumatica & Descarga de energia neumatica general de Z1 mediante 2 electrovalvulas safety Ross. & PL d / Cat. 3 \\
+  \hline
+  \rowcolor{rowgray}
+  SF7 & Retencion vertical LOCK BOX & Retencion segura del conjunto vertical ante paro seguro, parada de emergencia o perdida de presion, supervisada por 4 sensores inductivos safety. & PL d / Cat. 3 \\
+  \hline
+  SF8 & Reset Azul general & Rearme manual general de Z1 tras verificar condiciones seguras y diagnosticos correctos. & PL d / Cat. 3 \\
+  \hline
+\end{tabularx}
+
+\section{DESCRIPCION DE FUNCIONES DE SEGURIDAD}
+
+\subsection{SF1: Parada de Emergencia}
+
+\subsubsection{Descripcion general}
+La funcion SF1 permite detener la despaletizadora ante una situacion de peligro inminente mediante el accionamiento de pulsadores de parada de emergencia ubicados en puntos accesibles de operacion y mantenimiento. La parada de emergencia es una reaccion inmediata que corta la continuidad del proceso, bloquea permisos y mantiene la maquina inhibida hasta completar la secuencia de rearme manual.
+
+\subsubsection{Dispositivos involucrados}
+\begin{itemize}[leftmargin=1.2cm]
+  \item \SafeEStops\ pulsadores de parada de emergencia ubicados cerca al ingreso de pallets de Z1.
+  \item \SafePLC\ para logica safety, diagnostico y supervision.
+  \item Variadores SINAMICS asociados a bandas transportadoras mediante STO / safety-off.
+  \item Electrovalvulas Ross asociadas a descarga de energia neumatica general.
+\end{itemize}
+
+\subsubsection{Reaccion y estado seguro}
+\begin{itemize}[leftmargin=1.2cm]
+  \item Activacion E-Stop $\rightarrow$ parada de emergencia.
+  \item El sistema safety deshabilita permisos de operacion de forma inmediata y lleva Z1 a estado seguro.
+  \item Se inhibe toda orden de marcha proveniente del PLC operacional mientras exista demanda SF1 activa o fallo safety.
+\end{itemize}
+
+\subsection{SF2: Puertas con Enclavamiento y Bloqueo}
+
+\subsubsection{Descripcion general}
+La funcion SF2 supervisa las 5 puertas de acceso a Z1 mediante cerraduras Allen-Bradley 442G-MABL-UT-C03 con enclavamiento y bloqueo mecanico. El acceso normal se realiza por solicitud desde HMI y provoca un \textbf{paro seguro controlado}, no inmediato, antes de liberar la puerta solicitada. La apertura no autorizada de una puerta o la deteccion de falla en el dispositivo genera demanda safety y bloqueo de permisos.
+
+\subsubsection{Criterios funcionales}
+\begin{itemize}[leftmargin=1.2cm]
+  \item Los accesos a zonas peligrosas deben estar enclavados y monitoreados por dispositivos safety.
+  \item La apertura de una guarda durante operacion debe provocar transicion a estado seguro.
+  \item El cierre de una guarda no debe generar arranque automatico.
+  \item Las discrepancias de canal, fallas de cableado o fallas internas deben impedir el rearme.
+\end{itemize}
+
+\subsubsection{Secuencia de acceso por HMI}
+La apertura de puertas de Z1 se realizara mediante una secuencia controlada:
+\begin{enumerate}[leftmargin=1.2cm]
+  \item El operador solicita apertura de puerta desde el HMI.
+  \item El PLC operacional comunica la solicitud al PLC Safety mediante la interfaz Profibus.
+  \item El PLC Safety ejecuta la transicion a \textbf{paro seguro controlado} de Z1 e inhibe los permisos de marcha.
+  \item Una vez establecida la condicion segura, el HMI indica al operador que la puerta solicitada se encuentra lista para ser aperturada.
+  \item El PLC Safety libera unicamente el bloqueo de la puerta solicitada; las demas puertas permanecen bloqueadas y supervisadas.
+  \item La maquina se mantiene en estado seguro durante toda la intervencion.
+  \item Al salir de Z1, el operador cierra fisicamente la puerta intervenida.
+  \item El operador confirma desde el HMI que la puerta fue cerrada.
+  \item El PLC Safety verifica puerta cerrada, enclavada y sin diagnosticos activos.
+  \item El operador presiona el \textbf{Reset Azul general}.
+  \item Solo entonces se habilita \texttt{Safety\_Ready}.
+  \item El reinicio o continuidad del proceso debe realizarse por comando normal del PLC operacional, nunca por la accion de reset.
+\end{enumerate}
+
+\subsection{SF3: Radar Safety en Ingreso de Pallets Z1}
+
+\subsubsection{Descripcion general}
+La funcion SF3 detecta presencia/personas al inicio de la banda transportadora de ingreso de pallets de Z1. Este punto se encuentra antes del tramo que conduce hacia la cortina de seguridad. Ante deteccion de presencia no permitida, el PLC Safety genera una \textbf{parada de emergencia} de Z1.
+
+\subsubsection{Criterios funcionales}
+\begin{itemize}[leftmargin=1.2cm]
+  \item El radar de Z1 forma parte de la deteccion de ingreso por la zona de pallets.
+  \item Los radares existentes en Z2 - Magazine y Z3 - Paletizadora se consideran contexto externo y no se desarrollan funcionalmente en este documento.
+  \item La deteccion de presencia/persona en Z1 genera una parada de emergencia equivalente a E-Stop.
+  \item La demanda inhibe permisos de marcha hasta desaparecer la deteccion, verificar condiciones seguras y ejecutar Reset Azul general.
+\end{itemize}
+
+\subsection{SF4: Cortina de Seguridad 450L con Muting}
+
+\subsubsection{Descripcion general}
+La funcion SF4 protege el ingreso de pallets mediante una cortina de seguridad Allen-Bradley 450L. La cortina cuenta con 2 sensores fotoelectricos de muting para permitir el ingreso normal del pallet sin generar parada safety, siempre que la secuencia de muting sea valida.
+
+\subsubsection{Criterios funcionales}
+\begin{itemize}[leftmargin=1.2cm]
+  \item La interrupcion de la cortina sin muting valido genera una parada de emergencia equivalente a E-Stop.
+  \item La reaccion requerida es parada de emergencia de Z1, bloqueo de permisos y rearme manual mediante Reset Azul general.
+  \item El muting solo debe habilitarse durante el ingreso esperado de pallet y bajo secuencia valida de sensores.
+  \item Una falla de sensor de muting, secuencia invalida o muting permanente debe bloquear permisos y generar diagnostico.
+\end{itemize}
+
+\subsection{SF5: STO / Safety-Off de Bandas Transportadoras}
+
+\subsubsection{Descripcion general}
+La funcion SF5 ordena la parada segura de las 5 bandas transportadoras de Z1 mediante la funcion STO / safety-off de variadores SINAMICS CU240E-2 PN Safety Integrated.
+
+\subsubsection{Criterios funcionales}
+\begin{itemize}[leftmargin=1.2cm]
+  \item Ante demanda safety que requiera estado seguro, el PLC Safety inhibe los permisos de marcha y activa la funcion STO / safety-off de los variadores asociados.
+  \item La salida safety hacia los variadores sera definida en ingenieria de detalle, evitando depender de logica estandar para la funcion safety.
+  \item El retorno a produccion requiere eliminacion de demanda, diagnostico correcto y Reset Azul general.
+\end{itemize}
+
+\subsection{SF6: Descarga de Energia Neumatica General}
+
+\subsubsection{Descripcion general}
+La funcion SF6 descarga la energia neumatica general de Z1 ante demanda safety mediante 2 electrovalvulas de seguridad Ross M35S40NAEXAAGA. Esta funcion reduce el riesgo de movimientos inesperados por energia neumatica residual.
+
+\subsubsection{Criterios funcionales}
+\begin{itemize}[leftmargin=1.2cm]
+  \item Ante demanda safety, las electrovalvulas llevan el circuito neumatico general a condicion segura.
+  \item La recuperacion de presion debe quedar condicionada a ausencia de demanda safety y Reset Azul general.
+  \item La valvula LOTO Ross se considera medio de aislamiento para mantenimiento y no sustituye la funcion safety automatica.
+\end{itemize}
+
+\subsection{SF7: Retencion Vertical LOCK BOX}
+
+\subsubsection{Descripcion general}
+La funcion SF7 retiene el conjunto vertical de la despaletizadora mediante sistema LOCK BOX 3TN para evitar caida o descenso no controlado cuando el equipo baja, queda suspendido, se ejecuta un paro seguro, se genera una parada de emergencia o se presenta perdida de presion neumatica.
+
+\subsubsection{Criterios funcionales}
+\begin{itemize}[leftmargin=1.2cm]
+  \item El sistema LOCK BOX debe bloquear mecanicamente el eje o conjunto vertical ante cualquier paro seguro, parada de emergencia, perdida de presion o condicion insegura.
+  \item Los 4 sensores inductivos safety SICK IME2S12-04B4DQ9 supervisan exclusivamente el estado del sistema LOCK BOX.
+  \item Una discrepancia de los sensores de LOCK BOX debe impedir permisos de marcha y bloquear el reset.
+  \item El retorno despues de una actuacion del LOCK BOX no requiere maniobra manual adicional; debe verificarse estado correcto de sensores, condiciones seguras y Reset Azul general.
+\end{itemize}
+
+\subsection{SF8: Rearme Manual Supervisado - Reset Azul General}
+
+\subsubsection{Descripcion general}
+La funcion SF8 evita el rearranque automatico luego de una demanda safety y asegura que el retorno a condicion habilitable solo ocurra mediante accion deliberada sobre un unico \textbf{Reset Azul general} para Z1.
+
+\subsubsection{Condiciones para permitir reset}
+El reset se habilita unicamente si:
+\begin{itemize}[leftmargin=1.2cm]
+  \item No existe E-Stop accionado ni fallas safety activas.
+  \item Las 5 puertas se encuentran cerradas, bloqueadas y diagnosticadas correctamente.
+  \item No existe solicitud de apertura pendiente ni confirmacion de cierre pendiente desde HMI.
+  \item No existe deteccion activa del radar de Z1 ni interrupcion invalida de cortina.
+  \item El sistema LOCK BOX se encuentra en estado valido segun sus sensores safety.
+  \item Los movimientos peligrosos y la energia neumatica se encuentran bajo condicion segura validada.
+\end{itemize}
+
+\subsubsection{Accion de reset y retorno}
+\begin{itemize}[leftmargin=1.2cm]
+  \item El operador presiona el \textbf{Reset Azul general}.
+  \item El PLC Safety borra la demanda retenida si todas las condiciones son correctas.
+  \item El arranque de produccion requiere un comando posterior del PLC operacional; nunca debe producirse por el reset.
+\end{itemize}
+
+\section{ARQUITECTURA DE SEGURIDAD}
+
+\subsection{Arquitectura base y separacion safety/proceso}
+La arquitectura se basa en un PLC Safety Siemens S7-1200F dedicado exclusivamente a seguridad funcional. El PLC Safety se comunica con el PLC operacional mediante Profibus en modo esclavo para intercambio de interlocks, permisos, estados y diagnosticos. La periferia safety se integra al PLC Safety mediante Profinet/PROFIsafe. La logica de proceso no ejecuta funciones safety criticas y el PLC Safety no controla la secuencia operacional de produccion.
+
+\subsection{Elementos principales}
+\begin{itemize}[leftmargin=1.2cm]
+  \item \textbf{Controlador safety:} \SafePLC.
+  \item \textbf{Dispositivos de acceso:} \SafeInterlocks\ cerraduras con enclavamiento y bloqueo Allen-Bradley 442G-MABL-UT-C03.
+  \item \textbf{Parada de emergencia:} \SafeEStops\ pulsadores E-Stop.
+  \item \textbf{Proteccion de ingreso:} \SafeLightCurtains\ cortina Allen-Bradley 450L y \SafeMutingSensors\ sensores fotoelectricos de muting.
+  \item \textbf{Deteccion de presencia:} \SafeRadars.
+  \item \textbf{Actuacion sobre bandas:} STO / safety-off en \SafeDrives\ variadores SINAMICS CU240E-2 PN Safety Integrated.
+  \item \textbf{Neumatica safety:} \SafePneumaticValves\ electrovalvulas Ross para descarga de energia neumatica general.
+  \item \textbf{Retencion vertical:} LOCK BOX 3TN supervisado por \SafeInductive\ sensores inductivos safety SICK.
+  \item \textbf{Senalizacion:} balizas, alarmas HMI y mensajes de diagnostico.
+\end{itemize}
+
+\subsection{Interfaz con PLC operacional}
+La interfaz Profibus con el PLC operacional se considera a nivel conceptual para intercambio de estados, permisos e interlocks necesarios para coordinar seguridad y proceso. El detalle de senales, nomenclatura, temporizaciones y diagnosticos se desarrollara en la filosofia de control safety.
+
+A nivel de Safety Concept se consideran los siguientes tipos de intercambio:
+\begin{itemize}[leftmargin=1.2cm]
+  \item Estados generales de disponibilidad safety y demanda activa.
+  \item Permisivos generales hacia el PLC operacional condicionados al estado safety correcto.
+  \item Solicitudes de acceso desde HMI transferidas al PLC Safety sin sustituir la validacion safety de campo.
+  \item Alarmas y diagnosticos generales para visualizacion y accion del operador.
+\end{itemize}
+
+\subsection{Limites respecto a la futura filosofia de control safety}
+La interfaz, los estados y los permisivos descritos en este documento se presentan a nivel conceptual. La futura filosofia de control safety desarrollara:
+\begin{itemize}[leftmargin=1.2cm]
+  \item Matriz causa-efecto completa por funcion de seguridad, modo y zona.
+  \item Maquina de estados implementable con transiciones, temporizaciones y prioridades.
+  \item Asignacion final de senales, direccionamiento, nomenclatura y diagnosticos detallados.
+  \item Filosofia de rearme, bypass autorizado, mantenimiento y recuperacion de fallas.
+  \item Criterios de pruebas FAT, SAT y validacion funcional por escenario.
+\end{itemize}
+
+\section{CONSIDERACIONES DE HARDWARE}
+
+\subsection{Arquitectura de hardware safety}
+
+La arquitectura de hardware del sistema safety contempla un controlador dedicado y dispositivos de campo seleccionados para cumplir el objetivo preliminar \textbf{Categoria 3 / PL d}, sujeto a calculo y validacion final.
+
+\begin{tabularx}{\linewidth}{|C{1cm}|C{1.4cm}|Y|C{2.6cm}|C{3.3cm}|}
+  \hline
+  \rowcolor{tableheader}
+  \thdr{Item} & \thdr{Cant.} & \thdr{Equipo} & \thdr{Fabricante} & \thdr{Referencia} \\
+  \hline
+  \rowcolor{rowgray}
+  1 & 1 & PLC Safety CPU 1214FC & Siemens & SIMATIC S7-1200F \\
+  \hline
+  2 & 2 & Modulos de entradas safety F-DI 16x24VDC & Siemens & SM 1226 F-DI \\
+  \hline
+  \rowcolor{rowgray}
+  3 & 1 & Modulo de salidas safety F-DQ 4x24VDC & Siemens & SM 1226 F-DQ \\
+  \hline
+  4 & 1 & Modulo Profibus esclavo & Siemens & SIMATIC S7-1200 \\
+  \hline
+  \rowcolor{rowgray}
+  5 & \SafeLightCurtains & Cortina de seguridad para ingreso de pallets & Allen-Bradley & 450L \\
+  \hline
+  6 & \SafeMutingSensors & Sensores fotoelectricos para muting & Por confirmar & Por confirmar \\
+  \hline
+  \rowcolor{rowgray}
+  7 & \SafeInterlocks & Cerraduras con enclavamiento y bloqueo & Allen-Bradley & 442G-MABL-UT-C03 \\
+  \hline
+  8 & 1 + 4 & Unidad de control y sensores radar safety para Z1 & Por confirmar & SRA3-AAC100ZANI / SRA3-AAR190BKZI \\
+  \hline
+  \rowcolor{rowgray}
+  9 & \SafeEStops & Pulsadores de parada de emergencia cerca al ingreso de pallets & Allen-Bradley & 800F \\
+  \hline
+  10 & \SafeDrives & Variadores para bandas con Safety Integrated & Siemens & SINAMICS CU240E-2 PN \\
+  \hline
+  \rowcolor{rowgray}
+  11 & \SafePneumaticValves & Electrovalvulas de seguridad para descarga neumatica general & Ross & {\scriptsize M35S40NAEXAAGA} \\
+  \hline
+  12 & 1 & Sistema de retencion vertical & Ross / LOCK BOX & LOCK BOX 3TN \\
+  \hline
+  \rowcolor{rowgray}
+  13 & \SafeInductive & Sensores inductivos safety para LOCK BOX & SICK & IME2S12-04B4DQ9 \\
+  \hline
+  14 & 2 & Contactores de seguridad & Por definir & Uso por definir \\
+  \hline
+\end{tabularx}
+
+\subsection{Criterios de implementacion}
+\begin{itemize}[leftmargin=1.2cm]
+  \item Las bandas transportadoras deben pasar a condicion segura mediante STO / safety-off ante demanda safety.
+  \item Los accesos deben permanecer bloqueados durante operacion y liberarse solo bajo condicion segura validada.
+  \item La cortina 450L debe permitir ingreso de pallets solo con muting valido.
+  \item El radar de Z1 debe detener la despaletizadora ante deteccion de presencia/persona en la entrada de pallets.
+  \item La energia neumatica general debe descargarse mediante las electrovalvulas safety Ross ante demanda safety.
+  \item El sistema LOCK BOX debe impedir descenso no controlado del conjunto vertical ante perdida de presion o condicion insegura.
+  \item El cableado safety debe mantener separacion y proteccion adecuadas frente a fallas de causa comun.
+  \item El Reset Azul general debe ser manual y no debe autorizar arranque directo.
+  \item La seleccion final de dispositivos debe contar con datos de confiabilidad para calculo PL: MTTFd, DCavg, CCF y categoria.
+\end{itemize}
+
+\section{MODOS DE OPERACION}
+
+\begin{tabularx}{\linewidth}{|L{3cm}|X|L{3.2cm}|}
+  \hline
+  \rowcolor{tableheader}
+  \thdr{Modo} & \thdr{Descripcion} & \thdr{Restricciones safety} \\
+  \hline
+  \rowcolor{rowgray}
+  Automatico & Produccion normal con resguardos cerrados, ingreso de pallets supervisado y bandas habilitadas por permisos safety. & Accesos bloqueados y Safety\_Ready requerido. \\
+  \hline
+  Manual & Movimiento asistido, posicionamiento o recuperacion de secuencia bajo supervision del PLC operacional. & Permisos condicionados por PLC Safety. \\
+  \hline
+  \rowcolor{rowgray}
+  Mantenimiento & Intervencion autorizada para limpieza, ajuste, retiro de atascos o mantenimiento. & Acceso controlado, parada segura, descarga neumatica y Reset Azul general. LOTO para intervenciones mayores. \\
+  \hline
+\end{tabularx}
+
+\section{INTERLOCKS, PERMISIVOS Y REACCIONES SAFE}
+
+\subsection{Permisivos de arranque}
+
+\begin{itemize}[leftmargin=1.2cm]
+  \item Sistema safety sin fallo y sin demanda activa.
+  \item Las 5 puertas cerradas, enclavadas, bloqueadas y diagnosticadas correctamente.
+  \item E-Stop liberados y canales correctos.
+  \item Radar de Z1 libre de deteccion de presencia/persona.
+  \item Cortina 450L libre o con muting valido durante ingreso de pallet.
+  \item LOCK BOX en estado valido segun sensores inductivos safety.
+  \item Reset Azul general ejecutado cuando exista demanda previa.
+  \item Condiciones de proceso compatibles con arranque seguro.
+\end{itemize}
+
+\subsection{Interlocks criticos}
+
+\begin{itemize}[leftmargin=1.2cm]
+  \item Ante apertura no autorizada de guarda: transicion a estado seguro y bloqueo de rearme hasta cierre y reset.
+  \item Ante E-Stop: parada de emergencia inmediata y bloqueo de permisos.
+  \item Ante deteccion del radar de ingreso Z1: parada de emergencia de la despaletizadora y bloqueo de permisos.
+  \item Ante interrupcion de cortina sin muting valido: parada de emergencia equivalente a E-Stop y bloqueo de permisos.
+  \item Ante solicitud de apertura desde HMI: paro seguro controlado antes de liberar la puerta solicitada.
+  \item Ante discrepancia o diagnostico de enclavamientos: acceso inhibido, reset bloqueado y alarma.
+  \item Ante falla de sensores LOCK BOX: bloqueo de operacion y requerimiento de diagnostico/mantenimiento.
+\end{itemize}
+
+\subsection{Estados seguros por subsistema}
+
+\begin{tabularx}{\linewidth}{|L{4cm}|X|L{3.2cm}|}
+  \hline
+  \rowcolor{tableheader}
+  \thdr{Subsistema} & \thdr{Estado seguro} & \thdr{Metodo} \\
+  \hline
+  \rowcolor{rowgray}
+  Bandas transportadoras & Sin torque y sin permiso de marcha. & STO / safety-off en SINAMICS \\
+  \hline
+  Conjunto vertical de despaletizado & Retenido frente a descenso no controlado. & LOCK BOX 3TN + sensores safety \\
+  \hline
+  \rowcolor{rowgray}
+  Puertas de acceso & Bloqueadas en operacion; liberables solo si condicion segura OK. & 442G + logica safety \\
+  \hline
+  Circuito neumatico general & Energia descargada ante demanda safety. & Electrovalvulas Ross \\
+  \hline
+\end{tabularx}
+
+\section{SECUENCIA LOGICA CONCEPTUAL}
+
+La secuencia de seguridad se presenta a nivel conceptual para diferenciar la \textbf{parada de emergencia} de la \textbf{solicitud de paro seguro controlado}. La parada de emergencia corresponde a una reaccion inmediata que detiene la continuidad del proceso. El paro seguro controlado corresponde a la solicitud normal de acceso por HMI, donde la maquina se lleva a condicion segura antes de liberar la puerta solicitada. La maquina de estados detallada, temporizaciones y prioridades se desarrollaran en la filosofia de control safety.
+
+\begin{longtable}{|L{2.5cm}|L{5.1cm}|L{5.1cm}|}
+  \hline
+  \rowcolor{tableheader}
+  \thdr{Estado} & \thdr{Descripcion} & \thdr{Accion principal} \\
+  \hline
+  \endfirsthead
+  \hline
+  \rowcolor{tableheader}
+  \thdr{Estado} & \thdr{Descripcion} & \thdr{Accion principal} \\
+  \hline
+  \endhead
+  \rowcolor{rowgray}
+  E0 Operacion normal & Equipo en servicio, sin demanda de acceso ni fallo safety. & Monitoreo continuo y permisos habilitados conceptualmente. \\
+  \hline
+  E1 Parada de emergencia & E-Stop, radar Z1, cortina sin muting valido, apertura no autorizada o falla safety critica. & Reaccion inmediata, corte de continuidad del proceso y bloqueo de permisos. \\
+  \hline
+  \rowcolor{rowgray}
+  E2 Paro seguro controlado & Solicitud normal de apertura desde HMI. & Parada controlada de Z1 hasta condicion segura. \\
+  \hline
+  E3 Verificacion de condicion segura & Se verifican puertas, radar libre, cortina OK, LOCK BOX valido, diagnosticos y solicitud HMI cuando aplique. & Validacion para acceso o retorno. \\
+  \hline
+  \rowcolor{rowgray}
+  E4 Acceso autorizado & Condicion segura establecida para intervencion por puerta solicitada. & Indicar en HMI puerta lista y liberar solo la puerta solicitada. \\
+  \hline
+  E5 Reset y retorno & Puerta cerrada fisicamente, cierre confirmado desde HMI, diagnostico correcto y Reset Azul general. & Habilitar \texttt{Safety\_Ready}; arranque por comando del PLC operacional. \\
+  \hline
+\end{longtable}
+
+\begin{figure}[H]
+  \centering
+  {\setlength{\fboxrule}{2pt}\setlength{\fboxsep}{1pt}\fcolorbox{black}{white}{\safeimage{width=8cm,keepaspectratio}{images/flowchart_safety.png}}}
+  \caption{Flujograma preliminar de la secuencia safety}
+\end{figure}
+
+\section{INTERFAZ HOMBRE-MAQUINA}
+
+\subsection{Principios HMI para safety}
+
+\begin{itemize}[leftmargin=1.2cm]
+  \item El HMI informa y solicita acciones, pero no sustituye la validacion safety de campo.
+  \item Los mensajes deben indicar causa, efecto y accion requerida.
+  \item El reset debe ser manual, deliberado y visible para el operador.
+  \item No se debe permitir rearme automatico por perdida y retorno de energia.
+  \item Las solicitudes de apertura/cierre de puertas deben mostrar estado de autorizacion, bloqueo, condicion segura, falla o condicion pendiente.
+\end{itemize}
+
+\subsection{Senalizacion y alarmas}
+
+\begin{tabularx}{\linewidth}{|L{2.8cm}|L{2.8cm}|X|}
+  \hline
+  \rowcolor{tableheader}
+  \thdr{Indicador} & \thdr{Estado} & \thdr{Significado} \\
+  \hline
+  \rowcolor{safetygreen}
+  Verde fijo & Safety\_Ready / operacion normal & Sistema habilitado, sin demanda safety activa y con permisos disponibles para el PLC operacional. \\
+  \hline
+  \rowcolor{safetyamber}
+  Azul fijo & Esperando accion del operador & Sistema esperando Reset Azul general, confirmacion desde HMI o accion requerida del operador. \\
+  \hline
+  \rowcolor{safetyred}
+  Rojo fijo & Demanda safety activa & Parada de emergencia, demanda equivalente a E-Stop, puerta abierta, falla safety o reset no permitido. \\
+  \hline
+\end{tabularx}
+
+\section{SUPUESTOS CONSIDERADOS}
+
+\begin{itemize}[leftmargin=1.2cm]
+  \item La maquina bajo analisis corresponde a la Z1 - Despaletizadora L2 Vidrio.
+  \item Las zonas Z2 - Magazine y Z3 - Paletizadora se consideran externas al alcance funcional de este documento.
+  \item Los radares de entrada de pallets de Z2 y Z3 se mencionan solo como contexto de planta; funcionalmente se desarrolla solo el radar de Z1.
+  \item Los contactores de seguridad 100S-C quedan como uso por definir en ingenieria electrica.
+  \item El objetivo PL d / Categoria 3 es preliminar y debe confirmarse mediante analisis de riesgo, calculo PL y validacion.
+\end{itemize}
+
+\section{OBSERVACIONES FINALES}
+
+\begin{itemize}[leftmargin=1.2cm]
+  \item El presente Safety Concept se emite como base de ingenieria para diseno, implementacion y validacion del sistema safety de Z1 - Despaletizadora L2 Vidrio.
+  \item El cumplimiento de PLr debe verificarse con calculo documentado de MTTFd, DCavg, CCF y evidencia de pruebas funcionales.
+  \item Ninguna accion safety critica debe depender unicamente de logica estandar ni de comunicaciones no safety.
+  \item Toda modificacion del programa safety debe validarse y versionarse conforme a ISO 13849-2 y procedimiento de gestion de cambios.
+  \item Las cantidades base consideradas son: 2 E-Stop, 5 puertas 442G, 1 cortina 450L, 2 sensores de muting, 1 sistema radar Z1, 5 variadores SINAMICS, 2 electrovalvulas Ross, LOCK BOX 3TN y 4 sensores inductivos safety.
+  \item Para intervenciones mayores se mantiene aplicacion de LOTO conforme a OSHA 1910.147 y ANSI Z244.1:2023.
+\end{itemize}
+
+\end{document}
